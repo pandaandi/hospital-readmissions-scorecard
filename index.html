@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
+    --page: 100rem;
+    --gutter: clamp(20px, 4.5vw, 96px);
     --mist: #F2F8FA;      /* page */
     --paper: #FFFFFF;     /* raised surfaces */
     --ink: #0F2B3A;       /* text: deep sea navy */
@@ -31,107 +33,106 @@
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--mist); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  html { -webkit-text-size-adjust: 100%; font-size: clamp(16px, calc(11px + 0.42vw), 20px); }
+  body { margin: 0; background: var(--mist); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; }
   a { color: var(--tide); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; border-radius: 2px; }
 
-  .bar { max-width: 1040px; margin: 0 auto; padding: 22px 24px 0; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--ink-2); }
+  .bar { max-width: var(--page); margin: 0 auto; padding: 1.375rem var(--gutter) 0; display: flex; justify-content: space-between; gap: 1rem; font-size: 0.875rem; color: var(--ink-2); }
   .bar strong { color: var(--ink); font-weight: 600; }
 
-  .hero { max-width: 1040px; margin: 0 auto; padding: 72px 24px 8px; }
-  .kicker { font-size: 15px; color: var(--tide); font-weight: 500; margin: 0 0 18px; }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 58px); line-height: 1.07; letter-spacing: -0.015em; margin: 0; max-width: 20ch; font-variation-settings: "opsz" 60; }
-  .dek { font-size: 20px; line-height: 1.55; max-width: 38em; margin: 28px 0 0; color: var(--ink); }
+  .hero { max-width: var(--page); margin: 0 auto; padding: 4.5rem var(--gutter) 0.5rem; }
+  .kicker { font-size: 0.9375rem; color: var(--tide); font-weight: 500; margin: 0 0 1.125rem; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.125rem, 5.2vw, 3.625rem); line-height: 1.07; letter-spacing: -0.015em; margin: 0; max-width: 20ch; font-variation-settings: "opsz" 60; }
+  .dek { font-size: 1.25rem; line-height: 1.55; max-width: 38em; margin: 1.75rem 0 0; color: var(--ink); }
   .dek b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tide); }
 
-  .waterline { max-width: 1040px; margin: 48px auto 0; padding: 0 24px; }
-  .chart-cap { font-size: 14px; color: var(--ink-2); max-width: 46em; margin: 0 0 6px; }
-  .chart { position: relative; min-height: 340px; }
+  .waterline { max-width: var(--page); margin: 3rem auto 0; padding: 0 var(--gutter); }
+  .chart-cap { font-size: 0.875rem; color: var(--ink-2); max-width: 46em; margin: 0 0 0.375rem; }
+  .chart { position: relative; min-height: 21.25rem; }
   .chart svg { display: block; width: 100%; overflow: visible; }
-  .chart text { fill: var(--ink-2); font-family: var(--sans); font-size: 12.5px; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; padding: 0; list-style: none; }
-  .key li { display: flex; align-items: center; gap: 8px; }
+  .chart text { fill: var(--ink-2); font-family: var(--sans); font-size: 0.78125rem; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.375rem 1.375rem; font-size: 0.84375rem; color: var(--ink-2); margin: 0.625rem 0 0; padding: 0; list-style: none; }
+  .key li { display: flex; align-items: center; gap: 0.5rem; }
   .sw { display: inline-block; flex: none; }
   .sw-line { width: 18px; height: 3px; border-radius: 2px; }
   .sw-dot { width: 9px; height: 9px; border-radius: 50%; }
   .sw-ring { width: 9px; height: 9px; border-radius: 50%; border: 1.75px solid var(--ink-2); }
   .sw-band { width: 18px; height: 10px; border-radius: 2px; background: var(--aqua-wash); }
 
-  .stats { max-width: 1040px; margin: 56px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
-  .stat { border-top: 1px solid var(--line); padding-top: 14px; }
-  .stat:first-child { border-top: 2px solid var(--aqua); padding-top: 13px; }
-  .stat dt { font-size: 14px; color: var(--ink-2); margin: 0 0 6px; }
+  .stats { max-width: var(--page); margin: 3.5rem auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2rem; }
+  .stat { border-top: 1px solid var(--line); padding-top: 0.875rem; }
+  .stat:first-child { border-top: 2px solid var(--aqua); padding-top: 0.8125rem; }
+  .stat dt { font-size: 0.875rem; color: var(--ink-2); margin: 0 0 0.375rem; }
   .stat dd { margin: 0; }
-  .stat .n { font-family: var(--serif); font-size: 38px; line-height: 1.1; font-variant-numeric: tabular-nums; font-variation-settings: "opsz" 40; }
-  .stat .u { font-size: 15px; color: var(--ink-2); margin-left: 4px; }
-  .stat .sub { display: block; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .stat .n { font-family: var(--serif); font-size: 2.375rem; line-height: 1.1; font-variant-numeric: tabular-nums; font-variation-settings: "opsz" 40; }
+  .stat .u { font-size: 0.9375rem; color: var(--ink-2); margin-left: 0.25rem; }
+  .stat .sub { display: block; font-size: 0.84375rem; color: var(--ink-2); line-height: 1.45; margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
 
-  main { max-width: 1040px; margin: 0 auto; padding: 24px 24px 0; }
-  section { margin-top: 72px; }
-  .prose { max-width: 680px; }
-  h2 { font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.25; letter-spacing: -0.005em; margin: 0 0 14px; max-width: 30ch; font-variation-settings: "opsz" 30; }
-  p { margin: 0 0 16px; }
-  .note { font-size: 14.5px; color: var(--ink-2); max-width: 680px; }
-  ul.list { margin: 0 0 16px; padding-left: 1.15em; }
-  ul.list li { margin-bottom: 8px; }
+  main { max-width: var(--page); margin: 0 auto; padding: 1.5rem var(--gutter) 0; }
+  section { margin-top: 4.5rem; }
+  .prose { max-width: 42.5rem; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6875rem; line-height: 1.25; letter-spacing: -0.005em; margin: 0 0 0.875rem; max-width: 42ch; font-variation-settings: "opsz" 30; }
+  p { margin: 0 0 1rem; }
+  .note { font-size: 0.90625rem; color: var(--ink-2); max-width: 42.5rem; }
+  ul.list { margin: 0 0 1rem; padding-left: 1.15em; }
+  ul.list li { margin-bottom: 0.5rem; }
   ul.list li::marker { color: var(--aqua); }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; }
 
-  .tablewrap { overflow-x: auto; max-width: 680px; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15.5px; }
-  th { text-align: left; font-weight: 500; font-size: 13.5px; color: var(--ink-2); padding: 0 12px 10px 0; border-bottom: 1px solid var(--ink); }
-  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); }
+  .tablewrap { overflow-x: auto; max-width: 42.5rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.96875rem; }
+  th { text-align: left; font-weight: 500; font-size: 0.84375rem; color: var(--ink-2); padding: 0 0.75rem 0.625rem 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 0.6875rem 0.75rem 0.6875rem 0; border-bottom: 1px solid var(--line); }
   .r { text-align: right; padding-right: 0; }
-  .eff { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; }
+  .eff { display: inline-flex; align-items: center; gap: 0.625rem; justify-content: flex-end; }
   .eff i { display: inline-block; height: 6px; border-radius: 3px; background: var(--aqua); opacity: .55; }
 
-  .apply { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 32px; margin-top: 72px; }
+  .apply { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 2rem; margin-top: 4.5rem; }
   .apply h2 { margin-top: 0; }
 
-  details { margin-top: 72px; border-top: 1px solid var(--line); padding-top: 18px; max-width: 680px; }
+  details { margin-top: 4.5rem; border-top: 1px solid var(--line); padding-top: 1.125rem; max-width: 42.5rem; }
   summary { cursor: pointer; font-weight: 500; }
-  details p { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
-  code { font-size: .9em; background: var(--aqua-wash); padding: 1px 5px; border-radius: 4px; }
+  details p { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--ink-2); }
+  code { font-size: .9em; background: var(--aqua-wash); padding: 1px 0.3125rem; border-radius: 4px; }
 
-  footer { max-width: 1040px; margin: 0 auto; padding: 56px 24px 64px; font-size: 14px; color: var(--ink-2); }
+  footer { max-width: var(--page); margin: 0 auto; padding: 3.5rem var(--gutter) 4rem; font-size: 0.875rem; color: var(--ink-2); }
 
-  .tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(15,43,58,.12); border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 3; }
+  .tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(15,43,58,.12); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 3; }
   .tip .h { color: var(--ink-2); }
 
   @media (max-width: 760px) {
-    .stats { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
-    .two { grid-template-columns: 1fr; gap: 8px; }
-    .hero { padding-top: 44px; }
-    .dek { font-size: 18px; }
-    .apply { padding: 22px; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; }
+    .two { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero { padding-top: 2.75rem; }
+    .dek { font-size: 1.125rem; }
+    .apply { padding: 1.375rem; }
     .bar span:last-child { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .rise { transition: opacity .9s ease-out; }
   }
 
-  .tool { max-width: 992px; margin: 44px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px 20px; }
-  @media (max-width: 1040px) { .tool { margin-left: 24px; margin-right: 24px; } }
-  .tool-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .tool-label { font-size: 14px; color: var(--ink-2); }
-  .tool-input { flex: 1; min-width: 220px; font: inherit; font-size: 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--mist); color: var(--ink); }
+  .tool { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--page) - 2 * var(--gutter)); margin: 2.75rem auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem 1.75rem 1.25rem; }
+  .tool-head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .tool-label { font-size: 0.875rem; color: var(--ink-2); }
+  .tool-input { flex: 1; min-width: 13.75rem; font: inherit; font-size: 1.125rem; padding: 0.625rem 0.875rem; border: 1px solid var(--line); border-radius: 10px; background: var(--mist); color: var(--ink); }
   .tool-input:focus { outline: 2px solid var(--aqua); outline-offset: 1px; }
-  .tool-summary { margin: 16px 0 10px; font-size: 16px; max-width: 60em; }
-  .trow { display: grid; grid-template-columns: 200px 1fr 230px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; }
-  .tlab { font-size: 15px; }
+  .tool-summary { margin: 1rem 0 0.625rem; font-size: 1rem; max-width: 60em; }
+  .trow { display: grid; grid-template-columns: 12.5rem 1fr 14.375rem; align-items: center; border-top: 1px solid var(--line); padding: 0.375rem 0; }
+  .tlab { font-size: 0.9375rem; }
   .tstrip svg { display: block; width: 100%; overflow: visible; }
-  .tstrip text { fill: var(--ink-2); font-size: 11.5px; font-family: var(--sans); }
-  .tval { padding-left: 16px; display: flex; flex-direction: column; }
-  .tnum { font-family: var(--serif); font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--tide); }
+  .tstrip text { fill: var(--ink-2); font-size: 0.71875rem; font-family: var(--sans); }
+  .tval { padding-left: 1rem; display: flex; flex-direction: column; }
+  .tnum { font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--tide); }
   .tnum.hi { color: var(--warm); }
-  .tsub { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tsub { font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .trow.na .tstrip { opacity: .5; }
   @media (max-width: 720px) {
-    .tool { padding: 18px 16px; margin-left: 16px; margin-right: 16px; }
-    .trow { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
-    .tval { padding-left: 0; flex-direction: row; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .tool { padding: 1.125rem 1rem; }
+    .trow { grid-template-columns: 1fr; gap: 2px; padding: 0.625rem 0; }
+    .tval { padding-left: 0; flex-direction: row; align-items: baseline; gap: 0.625rem; flex-wrap: wrap; }
   }
 </style>
 <script src="d3.min.js"></script>
@@ -146,7 +147,9 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
     draw: (name, fn) => { draws[name] = fn; },
   };
   let first = true;
+  window.REM = 1;
   function run() {
+    window.REM = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
     Object.keys(draws).forEach((n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => draws[n](el, first)));
     first = false;
   }
@@ -340,8 +343,8 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
   dash.draw('tool-rows', (el) => {
     el.replaceChildren();
     const vals = L.values[window.csSel] || {};
-    const W = Math.max(300, el.clientWidth), narrow = W < 620;
-    const labW = narrow ? 0 : 200, valW = narrow ? 0 : 230;
+    const W = Math.max(300, el.clientWidth), narrow = W < 620 * REM;
+    const labW = narrow ? 0 : 200 * REM, valW = narrow ? 0 : 230 * REM;
     const stripW = W - labW - valW;
     const x = d3.scaleLinear().domain([0.7, 1.35]).range([8, stripW - 8]).clamp(true);
     L.order.forEach((c) => {
@@ -350,7 +353,7 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
       const strip = document.createElement('div'); strip.className = 'tstrip'; row.appendChild(strip);
       const val = document.createElement('div'); val.className = 'tval'; row.appendChild(val);
       const nat = L.national[c], v = vals[c];
-      const H = 46, bins = d3.bin().domain(x.domain()).thresholds(52)(nat);
+      const H = Math.round(Math.min(66, Math.max(46, W * 0.032))), bins = d3.bin().domain(x.domain()).thresholds(52)(nat);
       const yy = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.length)]).range([H - 10, 6]);
       const svg = d3.select(strip).append('svg').attr('viewBox', `0 0 ${stripW} ${H}`).attr('height', H).attr('role', 'img')
         .attr('aria-label', L.labels[c] + ': distribution of excess readmission ratios across hospitals' + (v ? ', selected hospital at ' + v[0].toFixed(2) : ', selected hospital not scored'));
@@ -386,12 +389,12 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
     el.replaceChildren();
     const rows = dash.data('by_condition').data;
     const W = Math.max(280, el.clientWidth), narrow = W < 440;
-    const m = { t: 4, r: 52, b: 8, l: narrow ? 120 : 170 }, bh = 34, H = m.t + rows.length * bh + m.b;
+    const m = { t: Math.round((4) * REM), r: Math.round((52) * REM), b: Math.round((8) * REM), l: Math.round((narrow ? 120 : 170) * REM) }, bh = Math.round(Math.min(50, Math.max(34, W * 0.05))), H = m.t + rows.length * bh + m.b;
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.share_of_excess_pct)]).range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Bar chart of each condition\'s share of national excess readmissions.');
     rows.forEach((r, i) => {
       const y = m.t + i * bh;
-      svg.append('text').attr('x', m.l - 10).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').style('fill', css('--ink')).style('font-size', '13.5px').text(r.cond);
+      svg.append('text').attr('x', m.l - 10).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').style('fill', css('--ink')).style('font-size', '0.84375rem').text(r.cond);
       svg.append('rect').attr('x', m.l).attr('y', y + 7).attr('height', bh - 14).attr('width', x(r.share_of_excess_pct) - m.l).attr('rx', 3)
         .style('fill', (r.code === 'HF' || r.code === 'PN') ? css('--tide') : css('--shore'));
       svg.append('text').attr('x', x(r.share_of_excess_pct) + 6).attr('y', y + bh / 2 + 4).style('fill', css('--ink')).style('font-variant-numeric', 'tabular-nums').text(r.share_of_excess_pct.toFixed(1) + '%');
@@ -401,7 +404,7 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
   dash.draw('systemic-bars', (el) => {
     el.replaceChildren();
     const rows = dash.data('systemic').data;
-    const W = Math.max(280, el.clientWidth), H = 250, m = { t: 14, r: 4, b: 40, l: 36 };
+    const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(420, Math.max(250, W * 0.5))), m = { t: Math.round((14) * REM), r: Math.round((4) * REM), b: Math.round((40) * REM), l: Math.round((36) * REM) };
     const x0 = d3.scaleBand().domain(rows.map((r) => r.k)).range([m.l, W - m.r]).padding(0.22);
     const x1 = d3.scaleBand().domain(['observed', 'chance']).range([0, x0.bandwidth()]).padding(0.08);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.observed, r.chance))]).nice().range([H - m.b, m.t]);
@@ -424,7 +427,7 @@ window.CS_HF = [[681, 1.0597], [176, 0.9935], [508, 0.9666], [35, 1.0674], [295,
   dash.draw('volume-scatter', (el) => {
     el.replaceChildren();
     const pts = window.CS_HF;
-    const W = Math.max(280, el.clientWidth), H = 290, m = { t: 12, r: 10, b: 42, l: 40 };
+    const W = Math.max(280, el.clientWidth), H = Math.round(Math.min(480, Math.max(290, W * 0.58))), m = { t: Math.round((12) * REM), r: Math.round((10) * REM), b: Math.round((42) * REM), l: Math.round((40) * REM) };
     const x = d3.scaleLog().domain([25, 3600]).range([m.l, W - m.r]);
     const y = d3.scaleLinear().domain([0.7, 1.4]).range([H - m.b, m.t]).clamp(true);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Scatter plot of heart-failure excess readmission ratio against number of discharges. Ratios spread out as hospital volume grows.');
